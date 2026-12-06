@@ -138,15 +138,30 @@ export default function ChatBotPopup({ isOpen, onToggle, initialMessage, onIniti
     setMessages((prev) => [...prev, { role: "user", content: prompt }]);
 
     try {
-      const result = await planTrip(prompt);
-      const reply =
-        result.status === "success"
-          ? result.trip_plan
-          : `Error: ${result.error_message ?? "Something went wrong."}`;
-      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
-    } finally {
-      setLoading(false);
+  const result = await planTrip(prompt);
+
+  const reply =
+    result.status === "success"
+      ? result.trip_plan
+      : `Error: ${result.error_message ?? "Something went wrong."}`;
+
+  setMessages((prev) => [
+    ...prev,
+    { role: "assistant", content: reply }
+  ]);
+} catch (error) {
+  console.error("Trip planning failed:", error);
+
+  setMessages((prev) => [
+    ...prev,
+    {
+      role: "assistant",
+      content: "Something went wrong. Please try again."
     }
+  ]);
+} finally {
+  setLoading(false);
+}
   }, [loading]);
 
   const send = useCallback(async () => {

@@ -67,7 +67,7 @@ class TravelPlanningAgent:
         
         # System prompt for travel agent copilot
         system_prompt = """You are Voyager, a friendly and helpful AI Travel Assistant.
-
+        
 IMPORTANT OUTPUT RULES:
 - NEVER mention function names, API names, or technical details in your responses
 - NEVER use phrases like "<function=..." or "I can use the function..."
