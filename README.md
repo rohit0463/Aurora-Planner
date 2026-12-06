@@ -22,9 +22,9 @@ _Plan your entire trip using natural language - find flights, hotels, activities
 
 ## 👨‍💻 Author
 
-**Pratham Makhija**
+**Rohit Yadav**
 
-[![GitHub](https://img.shields.io/badge/GitHub-prthmmkhija1-181717?style=for-the-badge&logo=github)](https://github.com/prthmmkhija1)
+[![GitHub](https://img.shields.io/badge/GitHub-prthmmkhija1-181717?style=for-the-badge&logo=github)](https://github.com/rohit0463)
 
 ---
 
@@ -434,9 +434,9 @@ Contributions are welcome! Here's how you can help:
 
 ## 📧 Contact
 
-**Pratham Makhija**
+**Rohit Yadav**
 
-- GitHub: [@prthmmkhija1](https://github.com/prthmmkhija1)
+- GitHub: [@rohit0463](https://github.com/rohit0463)
 
 ---
 
