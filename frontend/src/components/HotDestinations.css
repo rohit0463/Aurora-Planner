@@ -1,0 +1,895 @@
+/* Hot Destinations Section */
+.hot-destinations {
+  position: relative;
+  padding: 60px 20px 40px;
+  overflow: hidden;
+  min-height: auto;
+  background: #111827;
+}
+
+/* Subtle mesh gradient overlay */
+.hot-destinations::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(201, 162, 39, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(30, 58, 95, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Content */
+.hot-destinations-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(166, 137, 33, 0.1));
+  border: 1.5px solid rgba(201, 162, 39, 0.35);
+  border-radius: 50px;
+  color: #c9a227;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 20px rgba(201, 162, 39, 0.15);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.fire-icon {
+  font-size: 1rem;
+  animation: fireFlicker 1s ease-in-out infinite;
+}
+
+@keyframes fireFlicker {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: white;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.section-header p {
+  font-size: 1rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ============================================
+   3D TILTED CAROUSEL STYLES
+   ============================================ */
+
+.carousel-3d-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 420px;
+  perspective: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.carousel-3d-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navigation Arrows */
+.carousel-3d-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 24, 39, 0.9);
+  border: 2px solid rgba(201, 162, 39, 0.4);
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.carousel-3d-prev {
+  left: 20px;
+}
+
+.carousel-3d-next {
+  right: 20px;
+}
+
+.carousel-3d-nav:hover {
+  background: var(--accent, #c9a227);
+  border-color: var(--accent, #c9a227);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 10px 40px rgba(201, 162, 39, 0.3);
+}
+
+.carousel-3d-nav svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* 3D Track */
+.carousel-3d-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* 3D Cards */
+.carousel-3d-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 360px;
+  background: #111827;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Ensure child elements don't block card hover */
+.carousel-3d-card .card-3d-image,
+.carousel-3d-card .card-3d-content,
+.carousel-3d-card .card-3d-overlay,
+.carousel-3d-card .card-3d-tag,
+.carousel-3d-card .card-3d-rating,
+.carousel-3d-card .card-3d-location,
+.carousel-3d-card .card-3d-price,
+.carousel-3d-card img {
+  pointer-events: none;
+}
+
+.carousel-3d-card .card-3d-explore-btn {
+  pointer-events: auto;
+}
+
+/* Card Positions - Reduced spacing */
+.carousel-3d-card.center {
+  transform: translate(-50%, -50%) translateZ(80px) rotateY(0deg);
+  z-index: 5;
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 60px rgba(201, 162, 39, 0.15);
+}
+
+.carousel-3d-card.left {
+  transform: translate(-135%, -50%) translateZ(-30px) rotateY(20deg);
+  z-index: 3;
+  opacity: 1;
+}
+
+.carousel-3d-card.right {
+  transform: translate(35%, -50%) translateZ(-30px) rotateY(-20deg);
+  z-index: 3;
+  opacity: 1;
+}
+
+.carousel-3d-card.far-left {
+  transform: translate(-210%, -50%) translateZ(-100px) rotateY(30deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.carousel-3d-card.far-right {
+  transform: translate(110%, -50%) translateZ(-100px) rotateY(-30deg);
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.carousel-3d-card.hidden {
+  transform: translate(-50%, -50%) translateZ(-300px) rotateY(0deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Card Hover Effects */
+.carousel-3d-card.center:hover {
+  transform: translate(-50%, -52%) translateZ(120px) rotateY(0deg);
+  box-shadow: 
+    0 40px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(201, 162, 39, 0.4),
+    0 0 80px rgba(201, 162, 39, 0.2);
+}
+
+.carousel-3d-card.left:hover {
+  opacity: 1;
+  transform: translate(-115%, -52%) translateZ(80px) rotateY(5deg) scale(1.08);
+  z-index: 10;
+  box-shadow: 
+    0 40px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(201, 162, 39, 0.4),
+    0 0 80px rgba(201, 162, 39, 0.2);
+}
+
+.carousel-3d-card.right:hover {
+  opacity: 1;
+  transform: translate(15%, -52%) translateZ(80px) rotateY(-5deg) scale(1.08);
+  z-index: 10;
+  box-shadow: 
+    0 40px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(201, 162, 39, 0.4),
+    0 0 80px rgba(201, 162, 39, 0.2);
+}
+
+/* Far cards hover */
+.carousel-3d-card.far-left:hover {
+  opacity: 1;
+  transform: translate(-180%, -52%) translateZ(50px) rotateY(10deg) scale(1.05);
+  z-index: 8;
+  box-shadow: 
+    0 35px 70px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(201, 162, 39, 0.35),
+    0 0 60px rgba(201, 162, 39, 0.15);
+}
+
+.carousel-3d-card.far-right:hover {
+  opacity: 1;
+  transform: translate(80%, -52%) translateZ(50px) rotateY(-10deg) scale(1.05);
+  z-index: 8;
+  box-shadow: 
+    0 35px 70px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(201, 162, 39, 0.35),
+    0 0 60px rgba(201, 162, 39, 0.15);
+}
+
+/* Card Image */
+.card-3d-image {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+
+.card-3d-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.carousel-3d-card.center:hover .card-3d-image img {
+  transform: scale(1.1);
+}
+
+.carousel-3d-card.left:hover .card-3d-image img,
+.carousel-3d-card.right:hover .card-3d-image img,
+.carousel-3d-card.far-left:hover .card-3d-image img,
+.carousel-3d-card.far-right:hover .card-3d-image img {
+  transform: scale(1.05);
+}
+
+.card-3d-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 50%,
+    rgba(15, 23, 42, 0.8) 80%,
+    rgba(15, 23, 42, 1) 100%
+  );
+}
+
+/* Card Tag */
+.card-3d-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.95), rgba(234, 88, 12, 0.9));
+  border-radius: 16px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: white;
+  border: 1px solid rgba(249, 115, 22, 0.5);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+  animation: tagPulse 2s ease-in-out infinite;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card-3d-tag.hidden-tag {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.carousel-3d-card:hover .card-3d-tag.hidden-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes tagPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Card Rating */
+.card-3d-rating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-3d-rating .star {
+  color: #fbbf24;
+}
+
+/* Card Content */
+.card-3d-content {
+  padding: 16px 18px 18px;
+  display: flex;
+  height: calc(100% - 180px);
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-3d-location h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: white;
+  margin-bottom: 2px;
+  letter-spacing: -0.3px;
+}
+
+.card-3d-location .country {
+  font-size: 0.8rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-3d-location .country::before {
+  content: '📍';
+  font-size: 0.8rem;
+}
+
+/* Card Price */
+.card-3d-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.card-3d-price .price-label {
+  font-size: 0.75rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.card-3d-price .price-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: var(--accent, #c9a227);
+}
+
+/* Explore Button */
+.card-3d-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #c9a227 0%, #a68921 50%, #8a7319 100%);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: auto;
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  height: 38px;
+  width: 100%;
+}
+
+.card-3d-explore-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.card-3d-explore-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(249, 115, 22, 0.6);
+  background: linear-gradient(135deg, #ddb94d 0%, #c9a227 50%, #a68921 100%);
+}
+
+.card-3d-explore-btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* Explore button pulse animation for center card */
+.carousel-3d-card.center .card-3d-explore-btn {
+  animation: explorePulse 2s ease-in-out infinite;
+}
+
+@keyframes explorePulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(249, 115, 22, 0.5);
+  }
+  50% {
+    box-shadow: 0 4px 30px rgba(249, 115, 22, 0.7), 0 0 20px rgba(249, 115, 22, 0.3);
+  }
+}
+
+/* Indicators */
+.carousel-3d-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.indicator-3d-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.indicator-3d-dot:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.indicator-3d-dot.active {
+  background: var(--accent, #c9a227);
+  border-color: rgba(249, 115, 22, 0.3);
+  transform: scale(1.2);
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+}
+
+/* View All Button */
+.view-all-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 40px;
+  background: rgba(15, 23, 42, 0.9);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: 2px solid rgba(249, 115, 22, 0.5);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.view-all-btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.view-all-btn:hover {
+  background: var(--accent, #c9a227);
+  border-color: var(--accent, #c9a227);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(249, 115, 22, 0.4);
+}
+
+.view-all-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .carousel-3d-card {
+    width: 280px;
+    height: 440px;
+  }
+  
+  .card-3d-image {
+    height: 220px;
+  }
+  
+  .card-3d-content {
+    height: calc(100% - 220px);
+  }
+  
+  .carousel-3d-card.left {
+    transform: translate(-160%, -50%) translateZ(-50px) rotateY(25deg);
+  }
+  
+  .carousel-3d-card.right {
+    transform: translate(60%, -50%) translateZ(-50px) rotateY(-25deg);
+  }
+  
+  .carousel-3d-card.far-left,
+  .carousel-3d-card.far-right {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 968px) {
+  .carousel-3d-container {
+    height: 480px;
+    padding: 0 40px;
+  }
+  
+  .carousel-3d-card {
+    width: 260px;
+    height: 420px;
+  }
+  
+  .card-3d-image {
+    height: 200px;
+  }
+  
+  .card-3d-content {
+    height: calc(100% - 200px);
+  }
+  
+  .carousel-3d-card.left {
+    transform: translate(-140%, -50%) translateZ(-80px) rotateY(30deg);
+    opacity: 0.7;
+  }
+  
+  .carousel-3d-card.right {
+    transform: translate(40%, -50%) translateZ(-80px) rotateY(-30deg);
+    opacity: 0.7;
+  }
+  
+  .carousel-3d-nav {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .carousel-3d-prev {
+    left: 10px;
+  }
+  
+  .carousel-3d-next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hot-destinations {
+    padding: 60px 16px;
+  }
+  
+  .section-header h2 {
+    font-size: 2rem;
+  }
+  
+  .carousel-3d-container {
+    height: 450px;
+    perspective: 800px;
+    padding: 0 20px;
+  }
+  
+  .carousel-3d-card {
+    width: 260px;
+    height: 400px;
+  }
+  
+  .card-3d-image {
+    height: 180px;
+  }
+  
+  .card-3d-content {
+    height: calc(100% - 180px);
+    padding: 16px;
+  }
+  
+  .card-3d-image {
+    height: 200px;
+  }
+  
+  .card-3d-content {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .card-3d-location h3 {
+    font-size: 1.25rem;
+  }
+  
+  .card-3d-price .price-value {
+    font-size: 1.2rem;
+  }
+  
+  .card-3d-explore-btn {
+    padding: 12px 20px;
+    font-size: 0.85rem;
+  }
+  
+  /* Hide side cards on mobile */
+  .carousel-3d-card.left,
+  .carousel-3d-card.right,
+  .carousel-3d-card.far-left,
+  .carousel-3d-card.far-right {
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .carousel-3d-card.center {
+    transform: translate(-50%, -50%) translateZ(0) rotateY(0deg);
+  }
+  
+  .carousel-3d-card.center:hover {
+    transform: translate(-50%, -52%) translateZ(0) rotateY(0deg);
+  }
+  
+  .carousel-3d-indicators {
+    margin-top: 30px;
+    gap: 8px;
+  }
+  
+  .indicator-3d-dot {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .view-all-wrapper {
+    margin-top: 30px;
+  }
+  
+  .view-all-btn {
+    padding: 14px 24px;
+    font-size: 0.9rem;
+  }
+}
+
+/* All Destinations Grid View */
+.all-destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeInGrid 0.5s ease-out;
+}
+
+@keyframes fadeInGrid {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.destination-grid-card {
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.destination-grid-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(249, 115, 22, 0.5);
+  box-shadow: 0 16px 48px rgba(249, 115, 22, 0.2);
+}
+
+.grid-card-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.grid-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.destination-grid-card:hover .grid-card-image img {
+  transform: scale(1.1);
+}
+
+.grid-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, transparent 60%);
+}
+
+.grid-card-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.95), rgba(234, 88, 12, 0.95));
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.grid-card-rating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.grid-card-rating .star {
+  color: #fbbf24;
+}
+
+.grid-card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grid-card-content h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.grid-card-content .country {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.grid-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.grid-card-price .price-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.grid-card-price .price-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #c9a227;
+}
+
+.grid-card-explore-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #c9a227 0%, #a68921 50%, #8a7319 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+}
+
+.grid-card-explore-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.5);
+  background: linear-gradient(135deg, #ddb94d 0%, #c9a227 50%, #a68921 100%);
+}
+
+.grid-card-explore-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 768px) {
+  .all-destinations-grid {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+  
+  .destination-grid-card {
+    border-radius: 16px;
+  }
+  
+  .grid-card-image {
+    height: 180px;
+  }
+}

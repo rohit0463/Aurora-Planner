@@ -1,0 +1,91 @@
+/* Welcome Popup - MakeMyTrip Style Simple Input Bar */
+.welcome-popup-container {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  z-index: 9998;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-input-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  border: 2px solid #1e3a5f;
+  box-shadow: 0 4px 20px rgba(30, 58, 95, 0.12),
+              0 0 0 1px rgba(30, 58, 95, 0.08);
+  min-width: 280px;
+  max-width: 320px;
+  gap: 12px;
+}
+
+.welcome-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.welcome-input::placeholder {
+  color: #666;
+  font-weight: 400;
+}
+
+.welcome-input:focus::placeholder {
+  color: #999;
+}
+
+.welcome-ai-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.welcome-ai-btn:hover {
+  transform: scale(1.1);
+}
+
+.ai-sparkle-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .welcome-popup-container {
+    bottom: 80px;
+    right: 16px;
+    left: 16px;
+  }
+  
+  .welcome-input-bar {
+    min-width: unset;
+    max-width: unset;
+    width: 100%;
+  }
+}

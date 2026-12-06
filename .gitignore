@@ -1,0 +1,48 @@
+# Environment
+.env
+.env.local
+.env.*.local
+frontend/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# API Keys and Secrets
+*_key.txt
+*_secret.txt
+secrets.json
+
+# Node / React Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backend
+backend/__pycache__/
+backend/**/__pycache__/
+*.db
+
+# Build outputs
+dist/
+build/
