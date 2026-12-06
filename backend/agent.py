@@ -31,13 +31,13 @@ class TravelPlanningAgent:
     Now integrated with REAL APIs for live flight, hotel, and activity data.
     """
     
-    def __init__(self, api_key: str = None, model: str = "llama-3.3-70b-versatile"):
+    def __init__(self, api_key: str = None, model: str = "openai/gpt-oss-120b"):
         """
         Initialize the travel planning agent.
         
         Args:
             api_key: Groq API key (optional, can use env variable)
-            model: Model to use (default: llama-3.3-70b-versatile)
+            model: Model to use (default: openai/gpt-oss-120b)
         """
         self.api_key = api_key or os.getenv('GROQ_API_KEY')
         self.model = model
