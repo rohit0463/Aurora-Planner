@@ -46,3 +46,4 @@ backend/**/__pycache__/
 # Build outputs
 dist/
 build/
+.venv/
