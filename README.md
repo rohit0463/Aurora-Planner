@@ -24,7 +24,7 @@ _Plan your entire trip using natural language - find flights, hotels, activities
 
 **Rohit Yadav**
 
-[![GitHub](https://img.shields.io/badge/GitHub-prthmmkhija1-181717?style=for-the-badge&logo=github)](https://github.com/rohit0463)
+[![GitHub](https://img.shields.io/badge/GitHub-rohit0463-181717?style=for-the-badge&logo=github)](https://github.com/rohit0463)
 
 ---
 
