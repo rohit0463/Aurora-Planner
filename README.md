@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![AI Travel Planner Banner](https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=400&fit=crop)
+![AI Travel Planner Banner](assets/banner.jpg)
 
 **An intelligent, full-stack travel planning assistant powered by AI**
 
