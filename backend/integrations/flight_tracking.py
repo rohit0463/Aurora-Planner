@@ -360,7 +360,16 @@ def get_flight_status(carrier_code: str, flight_number: str,
     """
     if not departure_date:
         departure_date = datetime.now().strftime('%Y-%m-%d')
-    return flight_tracker.get_flight_status(carrier_code, flight_number, departure_date)
+    try:
+        from .aerodatabox_api import AeroDataBoxAPI
+    except ImportError:
+        from aerodatabox_api import AeroDataBoxAPI
+
+    return AeroDataBoxAPI().get_flight_status(
+        carrier_code,
+        flight_number,
+        departure_date
+    )
 
 
 def get_delay_prediction(origin: str, destination: str, 

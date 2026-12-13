@@ -1,6 +1,6 @@
 /**
  * Flight Tracker Component
- * Real-time flight status tracking using Amadeus API (FREE - 2000 req/month)
+ * Flight status tracking powered by AeroDataBox
  */
 
 import { useState } from 'react';
@@ -22,9 +22,12 @@ interface FlightStatus {
     terminal: string;
   };
   times?: {
-    scheduled_departure: string;
-    scheduled_arrival: string;
-    delay_minutes: number;
+    scheduled_departure: string | null;
+    scheduled_arrival: string | null;
+    updated_departure?: string | null;
+    updated_arrival?: string | null;
+    delay_minutes: number | null;
+    arrival_delay_minutes?: number | null;
   };
   flight_status?: string;
   last_updated?: string;
@@ -113,6 +116,17 @@ export default function FlightTracker({ isVisible, onClose }: FlightTrackerProps
       });
       
       const data = await response.json();
+
+      if (!response.ok || data.status !== 'success') {
+        setError(
+          data.message ||
+          data.error ||
+          data.detail ||
+          'Flight status unavailable'
+        );
+        return;
+      }
+
       setFlightStatus(data);
     } catch (err) {
       setError('Failed to fetch flight status');
@@ -298,15 +312,43 @@ export default function FlightTracker({ isVisible, onClose }: FlightTrackerProps
                         </div>
                         <div className="detail-row">
                           <span className="label">Departure:</span>
-                          <span>{flightStatus.times?.scheduled_departure}</span>
+                          <span>{flightStatus.times?.scheduled_departure || 'Unavailable'}</span>
                         </div>
                         <div className="detail-row">
                           <span className="label">Arrival:</span>
-                          <span>{flightStatus.times?.scheduled_arrival}</span>
+                          <span>{flightStatus.times?.scheduled_arrival || 'Unavailable'}</span>
+                        </div>
+                        <div className="detail-row">
+                          <span className="label">Updated Departure:</span>
+                          <span>{flightStatus.times?.updated_departure || 'Unavailable'}</span>
+                        </div>
+                        <div className="detail-row">
+                          <span className="label">Updated Arrival:</span>
+                          <span>{flightStatus.times?.updated_arrival || 'Unavailable'}</span>
+                        </div>
+                        <div className="detail-row">
+                          <span className="label">Departure Delay:</span>
+                          <span>
+                            {flightStatus.times?.delay_minutes != null
+                              ? `${flightStatus.times.delay_minutes} min`
+                              : 'Unavailable'}
+                          </span>
+                        </div>
+                        <div className="detail-row">
+                          <span className="label">Reported / Estimated Arrival Delay:</span>
+                          <span style={{
+                            color: (flightStatus.times?.arrival_delay_minutes ?? 0) > 0
+                              ? '#f59e0b'
+                              : 'inherit'
+                          }}>
+                            {flightStatus.times?.arrival_delay_minutes != null
+                              ? `${flightStatus.times.arrival_delay_minutes} min`
+                              : 'Unavailable'}
+                          </span>
                         </div>
                       </div>
                       <div className="last-updated">
-                        Last updated: {flightStatus.last_updated}
+                        Data provided by AeroDataBox · Last updated: {flightStatus.last_updated || 'Unavailable'}
                       </div>
                     </div>
                   ) : (
