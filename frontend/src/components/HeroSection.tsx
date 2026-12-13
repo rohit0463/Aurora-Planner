@@ -72,7 +72,7 @@ const FEATURED_CARDS: Destination[] = [
 ];
 
 interface HeroSectionProps {
-  onExplore?: () => void;
+  onExplore?: (destination: string) => void;
   onDestinationClick?: (destination: string) => void;
   savedDestinations?: Destination[];
   onSaveDestination?: (destination: Destination) => void;
@@ -133,7 +133,12 @@ export default function HeroSection({ onExplore, onDestinationClick, savedDestin
             {currentDestination.description}
           </p>
           
-          <button className="explore-btn" onClick={onExplore}>
+          <button
+            className="explore-btn"
+            type="button"
+            disabled={isTransitioning}
+            onClick={() => onExplore?.(currentDestination.name)}
+          >
             <span>{t('hero.explore')}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />

@@ -220,6 +220,59 @@ ${formData.preferences ? `Additional preferences: ${formData.preferences}` : ''}
     }
   };
 
+  const handleExploreDestination = async (destination: string) => {
+    if (!destination.trim() || planning) return;
+
+    const prompt = `Create a detailed 5-day travel guide and itinerary for ${destination}.
+
+Include:
+1. Introduction and overview of the destination.
+2. Best time to visit.
+3. Top tourist attractions.
+4. Detailed day-by-day itinerary.
+5. Estimated accommodation, food and transport costs in INR.
+6. Recommended local food and activities.
+7. Travel tips and safety information.
+
+Assume one adult traveler with a moderate budget.
+Clearly label estimated prices.
+Do not claim live availability unless verified by tools.`;
+
+    setRequest(prompt);
+    setPlannerMode('text');
+    setPlanning(true);
+    setResult(null);
+    setShowWelcomePopup(false);
+    setShowChatBot(false);
+
+    document.getElementById('plan-trip')?.scrollIntoView({
+      behavior: 'smooth'
+    });
+
+    try {
+      const r = await planTrip(prompt);
+      setResult(r);
+
+      if (r.status === "success") {
+        setHistory(prev => [
+          {
+            request: prompt,
+            trip_plan: r.trip_plan,
+            created_at: new Date().toISOString()
+          },
+          ...prev
+        ]);
+      }
+    } catch (error) {
+      setResult({
+        status: "error",
+        error_message: "Unable to generate destination itinerary. Please try again."
+      });
+    } finally {
+      setPlanning(false);
+    }
+  };
+
   const tripPlanText = useMemo(() => {
     if (!result || result.status !== "success") return "";
     return result.trip_plan ?? "";
@@ -306,8 +359,8 @@ Powered by AI Travel Planner with Live APIs
       />
       
       <HeroSection 
-        onExplore={() => {
-          document.getElementById('plan-trip')?.scrollIntoView({ behavior: 'smooth' });
+        onExplore={(destination: string) => {
+          void handleExploreDestination(destination);
         }}
         onDestinationClick={(destination: string) => {
           setRequest(`Plan a trip to ${destination}`);
