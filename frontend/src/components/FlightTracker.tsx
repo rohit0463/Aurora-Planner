@@ -138,6 +138,17 @@ export default function FlightTracker({ isVisible, onClose }: FlightTrackerProps
       });
       
       const data = await response.json();
+
+      if (!response.ok || data.status !== 'success') {
+        setError(
+          data.error ||
+          data.message ||
+          data.detail ||
+          'Delay prediction is currently unavailable'
+        );
+        return;
+      }
+
       setDelayPrediction(data);
     } catch (err) {
       setError('Failed to fetch delay prediction');
@@ -163,6 +174,17 @@ export default function FlightTracker({ isVisible, onClose }: FlightTrackerProps
       });
       
       const data = await response.json();
+
+      if (!response.ok || data.status !== 'success') {
+        setError(
+          data.error ||
+          data.message ||
+          data.detail ||
+          'Unable to find route flights'
+        );
+        return;
+      }
+
       setRouteFlights(data);
     } catch (err) {
       setError('Failed to search route flights');

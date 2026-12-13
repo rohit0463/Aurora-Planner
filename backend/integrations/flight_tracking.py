@@ -386,4 +386,48 @@ def search_route_flights(origin: str, destination: str,
     """
     if not date:
         date = datetime.now().strftime('%Y-%m-%d')
-    return flight_tracker.search_flights_by_route(origin, destination, date)
+    import json
+
+    try:
+        from .real_flight_api import search_flights_live_api
+    except ImportError:
+        from real_flight_api import search_flights_live_api
+
+    try:
+        result = json.loads(
+            search_flights_live_api(origin, destination, date)
+        )
+
+        if result.get("status") != "success":
+            return {
+                "status": "error",
+                "message": result.get("message") or result.get("error") or "No flights found"
+            }
+
+        flights = []
+
+        for flight in result.get("all_flights", []):
+            flights.append({
+                "flight_number": flight.get("flight_number") or "N/A",
+                "airline": flight.get("airline_name") or flight.get("airline"),
+                "departure": flight.get("departure_time"),
+                "arrival": flight.get("arrival_time"),
+                "duration": f"{flight.get('duration_minutes', 0)} min",
+                "price": flight.get("total_price"),
+                "currency": flight.get("currency", "INR")
+            })
+
+        return {
+            "status": "success",
+            "source": "rapidapi_google_flights",
+            "route": f"{origin} → {destination}",
+            "date": date,
+            "total_flights": result.get("total_results", len(flights)),
+            "flights": flights
+        }
+
+    except Exception:
+        return {
+            "status": "error",
+            "message": "Unable to retrieve route flights"
+        }
