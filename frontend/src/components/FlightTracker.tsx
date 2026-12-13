@@ -37,15 +37,28 @@ interface FlightStatus {
 
 interface DelayPrediction {
   status: string;
-  route?: string;
-  probability?: {
-    on_time: string;
-    delayed_15_min: string;
-    delayed_30_min: string;
-    delayed_60_min: string;
+  source?: string;
+  flight_number?: string;
+  date_from?: string;
+  date_to?: string;
+  flights_analyzed?: number;
+  average_delay_minutes?: number;
+  minimum_delay_minutes?: number;
+  maximum_delay_minutes?: number;
+  historical_frequency?: {
+    on_time: number;
+    delayed_15_min: number;
+    delayed_30_min: number;
+    delayed_60_min: number;
   };
-  factors?: string[];
+  history?: {
+    date: string;
+    origin: string;
+    destination: string;
+    delay_minutes: number;
+  }[];
   recommendation?: string;
+  disclaimer?: string;
 }
 
 interface FlightTrackerProps {
@@ -136,36 +149,40 @@ export default function FlightTracker({ isVisible, onClose }: FlightTrackerProps
   };
 
   const checkDelayPrediction = async () => {
+    if (!flightNumber.trim()) {
+      setError('Please enter a flight number');
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setDelayPrediction(null);
-    
+
     try {
-      const response = await fetch('/api/flights/delay-prediction', {
+      const response = await fetch('/api/flights/delay-analysis', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          origin,
-          destination,
-          date: flightDate
+          carrier_code: carrierCode,
+          flight_number: flightNumber.trim()
         })
       });
-      
+
       const data = await response.json();
 
       if (!response.ok || data.status !== 'success') {
         setError(
-          data.error ||
           data.message ||
-          data.detail ||
-          'Delay prediction is currently unavailable'
+          data.error ||
+          'Flight delay analysis unavailable'
         );
         return;
       }
 
       setDelayPrediction(data);
+
     } catch (err) {
-      setError('Failed to fetch delay prediction');
+      setError('Failed to analyze flight history');
     } finally {
       setLoading(false);
     }
@@ -228,7 +245,7 @@ export default function FlightTracker({ isVisible, onClose }: FlightTrackerProps
             className={`tab ${activeTab === 'delay' ? 'active' : ''}`}
             onClick={() => setActiveTab('delay')}
           >
-            ⏰ Delay Prediction
+            ⏰ Delay Analysis
           </button>
           <button 
             className={`tab ${activeTab === 'route' ? 'active' : ''}`}
@@ -362,84 +379,133 @@ export default function FlightTracker({ isVisible, onClose }: FlightTrackerProps
             </div>
           )}
 
-          {/* Delay Prediction Tab */}
+          {/* Flight Delay Analysis Tab */}
           {activeTab === 'delay' && (
             <div className="delay-section">
               <div className="form-row">
                 <div className="form-group">
-                  <label>From</label>
-                  <select value={origin} onChange={(e) => setOrigin(e.target.value)}>
-                    {airports.map(a => (
-                      <option key={a.code} value={a.code}>{a.code} - {a.name}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label>To</label>
-                  <select value={destination} onChange={(e) => setDestination(e.target.value)}>
-                    {airports.map(a => (
-                      <option key={a.code} value={a.code}>{a.code} - {a.name}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label>Date</label>
+                  <label>Airline Code</label>
                   <input
-                    type="date"
-                    value={flightDate}
-                    onChange={(e) => setFlightDate(e.target.value)}
+                    type="text"
+                    value={carrierCode}
+                    onChange={(e) => setCarrierCode(e.target.value.toUpperCase())}
+                    placeholder="e.g., AI"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>Flight Number</label>
+                  <input
+                    type="text"
+                    value={flightNumber}
+                    onChange={(e) => setFlightNumber(e.target.value)}
+                    placeholder="e.g., 101"
                   />
                 </div>
               </div>
-              
-              <button 
-                className="search-btn" 
+
+              <p>Analyze arrival delays from the last seven days.</p>
+
+              <button
+                className="search-btn"
                 onClick={checkDelayPrediction}
                 disabled={loading}
               >
-                {loading ? '🔄 Analyzing...' : '⏰ Predict Delays'}
+                {loading ? 'Analyzing...' : 'Analyze Flight Delays'}
               </button>
 
-              {delayPrediction && delayPrediction.status === 'success' && (
+              {delayPrediction?.status === 'success' && (
                 <div className="delay-result">
-                  <h4>🎯 Delay Prediction for {delayPrediction.route}</h4>
-                  
-                  <div className="probability-grid">
-                    <div className="prob-item on-time">
-                      <span className="prob-value">{delayPrediction.probability?.on_time}</span>
-                      <span className="prob-label">On Time</span>
+
+                  <h4>
+                    Flight Delay Analysis: {delayPrediction.flight_number}
+                  </h4>
+
+                  <p>
+                    {delayPrediction.date_from} to {delayPrediction.date_to}
+                  </p>
+
+                  <div className="flight-details">
+
+                    <div className="detail-row">
+                      <span>Flights Analyzed</span>
+                      <strong>{delayPrediction.flights_analyzed}</strong>
                     </div>
-                    <div className="prob-item slight">
-                      <span className="prob-value">{delayPrediction.probability?.delayed_15_min}</span>
-                      <span className="prob-label">15min Delay</span>
+
+                    <div className="detail-row">
+                      <span>Average Arrival Delay</span>
+                      <strong>{delayPrediction.average_delay_minutes} min</strong>
                     </div>
-                    <div className="prob-item moderate">
-                      <span className="prob-value">{delayPrediction.probability?.delayed_30_min}</span>
-                      <span className="prob-label">30min Delay</span>
+
+                    <div className="detail-row">
+                      <span>Minimum Delay</span>
+                      <strong>{delayPrediction.minimum_delay_minutes} min</strong>
                     </div>
-                    <div className="prob-item severe">
-                      <span className="prob-value">{delayPrediction.probability?.delayed_60_min}</span>
-                      <span className="prob-label">60min+ Delay</span>
+
+                    <div className="detail-row">
+                      <span>Maximum Delay</span>
+                      <strong>{delayPrediction.maximum_delay_minutes} min</strong>
                     </div>
+
                   </div>
 
-                  {delayPrediction.factors && (
-                    <div className="factors-list">
-                      <h5>📊 Factors Considered:</h5>
-                      <ul>
-                        {delayPrediction.factors.map((f, i) => (
-                          <li key={i}>{f}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
+                  <h5>Historical Delay Distribution</h5>
 
-                  {delayPrediction.recommendation && (
-                    <div className="recommendation">
-                      <span>💡</span>
-                      <p>{delayPrediction.recommendation}</p>
+                  <div className="probability-grid">
+
+                    <div className="prob-item on-time">
+                      <span className="prob-value">
+                        {delayPrediction.historical_frequency?.on_time}%
+                      </span>
+                      <span className="prob-label">On Time</span>
                     </div>
-                  )}
+
+                    <div className="prob-item slight">
+                      <span className="prob-value">
+                        {delayPrediction.historical_frequency?.delayed_15_min}%
+                      </span>
+                      <span className="prob-label">15-29 min</span>
+                    </div>
+
+                    <div className="prob-item moderate">
+                      <span className="prob-value">
+                        {delayPrediction.historical_frequency?.delayed_30_min}%
+                      </span>
+                      <span className="prob-label">30-59 min</span>
+                    </div>
+
+                    <div className="prob-item severe">
+                      <span className="prob-value">
+                        {delayPrediction.historical_frequency?.delayed_60_min}%
+                      </span>
+                      <span className="prob-label">60+ min</span>
+                    </div>
+
+                  </div>
+
+                  <h5>Recent Flight History</h5>
+
+                  <div className="flight-details">
+                    {delayPrediction.history?.map((flight, i) => (
+                      <div className="detail-row" key={i}>
+                        <span>
+                          {flight.date} | {flight.origin} → {flight.destination}
+                        </span>
+                        <strong>{flight.delay_minutes} min</strong>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="recommendation">
+                    <span>💡</span>
+                    <p>{delayPrediction.recommendation}</p>
+                  </div>
+
+                  <div className="last-updated">
+                    {delayPrediction.disclaimer}
+                    <p>Data provided by AeroDataBox</p>
+                  </div>
+
                 </div>
               )}
             </div>

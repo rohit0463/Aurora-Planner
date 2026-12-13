@@ -868,6 +868,29 @@ async def api_get_flight_status_path(
     return get_flight_status(carrier_code, flight_number, date)
 
 
+
+class FlightDelayAnalysisRequest(BaseModel):
+    carrier_code: str
+    flight_number: str
+
+
+@app.post("/api/flights/delay-analysis")
+def api_flight_delay_analysis(request: FlightDelayAnalysisRequest):
+    try:
+        from integrations.flight_delay_analysis import FlightDelayAnalysis
+
+        return FlightDelayAnalysis().analyze(
+            request.carrier_code,
+            request.flight_number
+        )
+
+    except Exception:
+        return {
+            "status": "error",
+            "message": "Unable to analyze flight history"
+        }
+
+
 @app.post("/api/flights/delay-prediction")
 async def api_get_delay_prediction(request: RouteFlightsRequest):
     """
