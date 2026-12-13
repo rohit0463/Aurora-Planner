@@ -76,7 +76,7 @@ except ImportError as e:
 # Initialize FastAPI app
 app = FastAPI(
     title="AI Travel Planner API",
-    description="🌍 AI-powered travel planning with REAL-TIME APIs (Amadeus, Hotels.com, Foursquare)",
+    description="🌍 AI-powered travel planning with REAL-TIME APIs (Google Flights via RapidAPI, Hotels.com, Foursquare)",
     version="2.0.0"
 )
 
@@ -203,6 +203,7 @@ async def health_check():
         "apis_available": APIS_AVAILABLE,
         "groq_key_set": bool(os.getenv("GROQ_API_KEY")),
         "amadeus_key_set": bool(os.getenv("AMADEUS_API_KEY")),
+        "rapidapi_flights_key_set": bool(os.getenv("RAPIDAPI_KEY")),
         "rapidapi_key_set": bool(os.getenv("RAPIDAPI_KEY")),
         "foursquare_key_set": bool(os.getenv("FOURSQUARE_API_KEY"))
     }
@@ -239,7 +240,7 @@ async def plan_trip(request: PlanTripRequest):
 async def search_flights(request: FlightSearchRequest):
     """
     ✈️ Direct Flight Search Endpoint
-    Uses Amadeus API for real-time flight prices
+    Uses Google Flights via RapidAPI for flight prices
     """
     if not APIS_AVAILABLE:
         raise HTTPException(status_code=503, detail="Flight API not available")
@@ -451,9 +452,9 @@ async def api_status():
     return {
         "status": "ok",
         "apis": {
-            "amadeus_flights": {
-                "status": "✅ Active" if os.getenv("AMADEUS_API_KEY") else "❌ No API Key",
-                "description": "Live flight search (2000 calls/month FREE)"
+            "rapidapi_flights": {
+                "status": "Configured" if os.getenv("RAPIDAPI_KEY") else "No API Key",
+                "description": "Google Flights search via RapidAPI"
             },
             "hotels_com": {
                 "status": "✅ Active" if os.getenv("RAPIDAPI_KEY") else "❌ No API Key",

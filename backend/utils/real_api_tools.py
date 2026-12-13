@@ -41,7 +41,7 @@ class RealActivitySearchInput(BaseModel):
 def search_real_flights(origin: str, destination: str, departure_date: str = "", 
                        passengers: int = 1, travel_class: str = "ECONOMY") -> str:
     """
-    🛫 Search for REAL flights with live pricing from Amadeus API.
+    🛫 Search for REAL flights with live pricing from Google Flights via RapidAPI.
     Returns actual flight availability, real-time prices, and booking options.
     
     Args:
@@ -107,11 +107,11 @@ def check_api_status() -> str:
         "api_status": "checking",
         "timestamp": "2026-01-28T10:00:00Z",
         "apis": {
-            "amadeus_flights": {
-                "status": "✅ Active" if os.getenv('AMADEUS_API_KEY') else "❌ No API Key",
-                "description": "Live flight search with real-time pricing",
-                "monthly_limit": "2,000 calls/month (Free tier)",
-                "features": ["Real prices", "Live availability", "Multiple airlines"]
+            "rapidapi_flights": {
+                "status": "Configured" if os.getenv('RAPIDAPI_KEY') else "No API Key",
+                "description": "Google Flights search via RapidAPI",
+                "monthly_limit": "Depends on RapidAPI subscription",
+                "features": ["Flight prices", "Multiple airlines", "Flight schedules"]
             },
             "hotels_com": {
                 "status": "✅ Active" if os.getenv('RAPIDAPI_KEY') else "❌ No API Key", 
@@ -145,7 +145,7 @@ def check_api_status() -> str:
             "Use real_flight_search for accurate flight prices",
             "Use real_hotel_search for current hotel availability", 
             "Use real_activity_search for up-to-date attraction info",
-            "Always mention 'live pricing' to customers"
+            "Report provider-returned prices and explain that fares may change"
         ],
         "fallback_options": [
             "OpenTripMap as backup if Foursquare fails",
@@ -243,7 +243,7 @@ def test_all_apis():
     print("🔍 Testing Real API Connections...\n")
     
     # Test flight API
-    print("✈️ Testing Amadeus Flight API...")
+    print("✈️ Testing RapidAPI Flight Search...")
     flight_result = search_flights_live_api("DEL", "BOM", "2026-02-15", 1)
     flight_data = json.loads(flight_result)
     if flight_data.get('status') == 'success':

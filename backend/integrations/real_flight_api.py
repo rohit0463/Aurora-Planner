@@ -312,25 +312,42 @@ class AmadeusFlightAPI:
         return airline_names.get(airline_code, airline_code)
 
 # Usage function for LangChain integration
-def search_flights_live_api(origin: str, destination: str, departure_date: str = "", 
-                           passengers: int = 1, travel_class: str = "ECONOMY") -> str:
-    """
-    Search for flights using live Amadeus API
-    
-    Args:
-        origin: Source city or airport code
-        destination: Destination city or airport code  
-        departure_date: Departure date (YYYY-MM-DD)
-        passengers: Number of passengers
-        travel_class: ECONOMY, BUSINESS, FIRST
-        
-    Returns:
-        JSON string with real flight data
-    """
-    
-    amadeus = AmadeusFlightAPI()
-    result = amadeus.search_flights(origin, destination, departure_date, passengers, travel_class)
-    
+def search_flights_live_api(
+    origin: str,
+    destination: str,
+    departure_date: str = "",
+    passengers: int = 1,
+    travel_class: str = "ECONOMY"
+) -> str:
+
+    try:
+        from .rapidapi_flight_api import (
+            RapidAPIFlightAPI,
+            normalize_flights
+        )
+    except ImportError:
+        from rapidapi_flight_api import (
+            RapidAPIFlightAPI,
+            normalize_flights
+        )
+
+    converter = AmadeusFlightAPI()
+
+    origin_code = converter._city_to_iata(origin.strip())
+    destination_code = converter._city_to_iata(destination.strip())
+
+    api = RapidAPIFlightAPI()
+
+    raw_result = api.search_flights(
+        origin_code,
+        destination_code,
+        departure_date,
+        passengers,
+        travel_class
+    )
+
+    result = normalize_flights(raw_result)
+
     return json.dumps(result, indent=2, default=str)
 
 # Test function

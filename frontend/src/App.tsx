@@ -454,7 +454,7 @@ Powered by AI Travel Planner with Live APIs
             </div>
 
             <div className="live-badge">
-              <span className="live-dot"></span> LIVE DATA — Real-time prices from Amadeus, Hotels.com, Foursquare
+              <span className="live-dot"></span> LIVE DATA — Travel data from Google Flights, Hotels.com, Foursquare
             </div>
 
             <div className="trip-card">{tripPlanText}</div>

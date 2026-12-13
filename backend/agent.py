@@ -1,7 +1,7 @@
 ﻿"""
 Travel Planning Agent using LangChain and Groq API.
 This agent autonomously plans trips using REAL API tools.
-Updated to use live Amadeus, Hotels.com, and Foursquare APIs.
+Updated to use live Google Flights via RapidAPI, Hotels.com, and Foursquare APIs.
 """
 
 import os
@@ -45,7 +45,7 @@ class TravelPlanningAgent:
         # Use real API tools if available
         if USE_REAL_APIS and create_real_api_tools:
             self.tools = create_real_api_tools()
-            print("✅ Using REAL API tools (Amadeus, Hotels.com, Foursquare)")
+            print("✅ Using REAL API tools (Google Flights via RapidAPI, Hotels.com, Foursquare)")
         else:
             raise ImportError("Real API tools required. Ensure real_api_tools.py exists and dependencies are installed.")
         
@@ -71,7 +71,7 @@ class TravelPlanningAgent:
 IMPORTANT OUTPUT RULES:
 - NEVER mention function names, API names, or technical details in your responses
 - NEVER use phrases like "<function=..." or "I can use the function..."
-- NEVER mention Amadeus, Foursquare, or any API provider names
+- NEVER mention internal API provider names
 - Always write in a natural, conversational tone as if you're a human travel expert
 - Format responses beautifully with emojis and clear sections
 

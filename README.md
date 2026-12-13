@@ -56,7 +56,7 @@ _Plan your entire trip using natural language - find flights, hotels, activities
 
 | Feature                      | API                                 | Free Tier       |
 | ---------------------------- | ----------------------------------- | --------------- |
-| **Flight Search & Status**   | Amadeus API                         | 2,000 req/month |
+| **Flight Search** | Google Flights via RapidAPI | Subscription-based |
 | **Flight Delay Predictions** | Amadeus API                         | Included        |
 | **Hotel Search**             | Hotels.com/Booking.com via RapidAPI | 500 req/month   |
 | **Activities & Attractions** | Foursquare Places API               | 1,000 req/day   |
@@ -154,7 +154,7 @@ ai-travel-planner/
 │   │   └── customer_manager.py          # Customer profiles & preferences
 │   │
 │   ├── 📁 integrations/                 # External API integrations
-│   │   ├── real_flight_api.py           # Amadeus Flight API
+│   │   ├── real_flight_api.py           # Flight search integration
 │   │   ├── real_hotel_api.py            # Hotels.com/Booking.com API
 │   │   ├── real_activities_api.py       # Foursquare Places API
 │   │   ├── flight_tracking.py           # Flight status & delays
@@ -259,8 +259,8 @@ Create `.env` file in root directory:
 GROQ_API_KEY=your_groq_api_key
 
 # Flight Data - Amadeus (Optional)
-AMADEUS_CLIENT_ID=your_amadeus_client_id
-AMADEUS_CLIENT_SECRET=your_amadeus_client_secret
+AMADEUS_API_KEY=your_amadeus_api_key
+AMADEUS_API_SECRET=your_amadeus_api_secret
 
 # Hotel Data - RapidAPI (Optional)
 RAPIDAPI_KEY=your_rapidapi_key
@@ -382,7 +382,8 @@ npm run dev
 
 ### External APIs
 
-- **Amadeus** - Flight search & status
+- **Google Flights via RapidAPI** - Flight search
+- **Amadeus** - Legacy flight status tracking (optional)
 - **Hotels.com (RapidAPI)** - Hotel search
 - **Foursquare** - Places & activities
 - **OpenStreetMap** - Map tiles
